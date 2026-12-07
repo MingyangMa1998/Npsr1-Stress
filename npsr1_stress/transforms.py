@@ -1,4 +1,4 @@
-"""Animal-level preparation from separately supplied final-analysis tables."""
+"""Group summaries, sleep intervals and paired changes."""
 import numpy as np
 import pandas as pd
 
@@ -55,7 +55,7 @@ def paired_change(frame, job):
     a, b = job['a'], job['b']
     d = frame[frame.condition.isin([a, b])].pivot(index=keys, columns='condition', values='value')
     if a not in d or b not in d or d.isna().any().any():
-        raise ValueError('Incomplete pairs; no rows are automatically dropped')
+        raise ValueError('Each ID must have both paired measurements')
     out = d.reset_index()
     out['value'] = out[a]-out[b]
     if 'endpoint' in job:
@@ -64,10 +64,9 @@ def paired_change(frame, job):
 
 
 def sleep_intervals(frame, job):
-    """Sum observed stage and valid durations; partial coverage stays explicit.
+    """Calculate stage duration, percentage and coverage for each interval.
 
-    Bins must fall wholly within each requested interval. No boundary clipping,
-    gap filling, rescoring, automatic normalization, or ZT inference is done.
+    Source bins must align with the requested interval boundaries.
     """
     keys = ['unit_id', 'group', 'condition', 'stage']
     require_columns(frame, keys+['start_min', 'end_min', 'stage_minutes', 'observed_minutes'])
@@ -100,7 +99,7 @@ def sleep_intervals(frame, job):
             observed = 0. if part is None else float(part.observed_minutes.sum())
             stage = 0. if part is None else float(part.stage_minutes.sum())
             if job['coverage'] == 'complete' and not np.isclose(observed, hi-lo, atol=1e-8, rtol=0):
-                raise ValueError('Incomplete interval coverage; no extrapolation is performed')
+                raise ValueError('Observed duration does not cover the full interval')
             if job['coverage'] not in ('complete', 'observed'):
                 raise ValueError('Coverage must be explicitly complete or observed')
             rows.append(dict(zip(keys, key)) | dict(window=window['name'], observed_minutes=observed,
@@ -142,7 +141,7 @@ def identity_proportions(frame):
 
 
 def tracing_summary(frame, top_n=20):
-    """Consolidate already corrected signals; no raw-image processing or inference."""
+    """Sum exposure-normalized regional signals and rank the highest regions."""
     require_columns(frame, ['region', 'corrected_signal', 'exposure_seconds'])
     if not np.isfinite(frame[['corrected_signal', 'exposure_seconds']].to_numpy(float)).all() or frame.exposure_seconds.le(0).any():
         raise ValueError('Finite signals and positive exposure times are required')

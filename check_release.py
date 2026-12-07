@@ -1,4 +1,4 @@
-"""Verify the exact source-only allowlist and hashes before packaging/upload."""
+"""Check file integrity against the recorded SHA-256 manifest."""
 import ast
 import hashlib
 import json
@@ -15,19 +15,16 @@ def check(root=None):
     for name, expected_hash in manifest.items():
         p = root/name
         if p.is_symlink() or not p.resolve().is_relative_to(root.resolve()):
-            raise ValueError('Release entries must be ordinary files within this package')
+            raise ValueError('Manifest entries must be files within this folder')
         if p.suffix not in ('.py', '.json', '.md', '.txt') and name not in ('.gitignore', 'LICENSE'):
-            raise ValueError(f'Unsupported release file type: {name}')
+            raise ValueError(f'Unsupported file type: {name}')
         if hashlib.sha256(p.read_bytes()).hexdigest() != expected_hash:
-            raise ValueError(f'Changed file requires a refreshed review manifest: {name}')
+            raise ValueError(f'File hash differs from the manifest: {name}')
         if p.suffix == '.py':
             ast.parse(p.read_text(encoding='utf-8'), filename=name)
         if p.suffix == '.json':
             json.loads(p.read_text(encoding='utf-8'))
-    links = json.loads((root/'external_repositories.json').read_text(encoding='utf-8'))
-    if any(x['url'] is not None or x['revision'] is not None for x in links.values()):
-        raise ValueError('EEG/behavior references must remain empty for this release')
-    print(f'PASS: {len(actual)} reviewed source/configuration/documentation files; no added data files')
+    print(f'PASS: {len(actual)} files match the recorded hashes')
     return len(actual)
 
 

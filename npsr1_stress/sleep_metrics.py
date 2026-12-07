@@ -1,10 +1,10 @@
-"""Reviewed source definitions, unchanged; see SOURCE_MAP.json."""
+"""Sleep-stage duration, percentage, transition and bout summaries."""
 import numpy as np
 import pandas as pd
 
 def normalize_state_series(df: pd.DataFrame) -> pd.Series:
     if "rawstate" not in df.columns:
-        raise ValueError("This version requires 'rawstate' in every CSV (we ignore 'state').")
+        raise ValueError("Input table requires a 'rawstate' column.")
     s = df["rawstate"].astype(str).str.strip().str.lower()
     mapping = {
         "w": "W", "wake": "W",
@@ -12,7 +12,7 @@ def normalize_state_series(df: pd.DataFrame) -> pd.Series:
         "r": "R", "rem": "R",
     }
     out = s.map(mapping).fillna("UNK").rename("state_norm")
-    # Memory/perf friendly:
+    # Store stage labels as categories.
     return pd.Categorical(out, categories=["W","N","R","UNK"])
 
 def minutes_in_state_series(states: pd.Series, sps: float, target: str) -> float:

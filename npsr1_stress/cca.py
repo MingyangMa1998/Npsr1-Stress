@@ -1,4 +1,4 @@
-"""Reviewed source definitions, unchanged; see SOURCE_MAP.json."""
+"""Canonical correlation fitting, permutation tests and bootstrap bands."""
 import numpy as np
 from scipy.stats import beta
 
@@ -41,7 +41,7 @@ def permutation_test(x, y, draws, rng, blocks=None):
     A permutation preserves within-block covariance, so permuting the orthonormal
     Y basis and recomputing singular values is exactly equivalent to refitting.
     Group-centered data use within-group permutations only: these commute with
-    group demeaning. This is not a generic residual-permutation procedure.
+    group demeaning.
     """
     qx = np.linalg.qr(x-x.mean(0), mode="reduced")[0]
     qy = np.linalg.qr(y-y.mean(0), mode="reduced")[0]

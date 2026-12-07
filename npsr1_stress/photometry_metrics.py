@@ -1,4 +1,4 @@
-"""Reviewed source definitions, unchanged; see SOURCE_MAP.json."""
+"""Photometry time-window mean, peak and area-under-curve calculations."""
 import numpy as np
 
 def parse_time(hhmmss):

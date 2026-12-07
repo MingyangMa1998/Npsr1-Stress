@@ -1,1 +1,1 @@
-"""Data-free analysis adapters for the final Npsr1-Stress manuscript."""
+"""Analysis workflows for the Npsr1-Stress study."""

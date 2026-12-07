@@ -1,4 +1,4 @@
-"""Reviewed source definitions, unchanged; see SOURCE_MAP.json."""
+"""Common-bandwidth reflected density estimates on bounded scales."""
 import numpy as np
 from scipy.stats import norm
 

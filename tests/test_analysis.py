@@ -1,4 +1,4 @@
-"""Internal mathematical checks with synthetic inputs only, never study records."""
+"""Regression tests for statistical calculations and analysis workflows."""
 from itertools import combinations, product
 import tempfile
 import unittest

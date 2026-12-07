@@ -1,17 +1,21 @@
 # Supplementary Figure S6: POA Npsr1 cell identity
 
-Run from the repository root:
+Calculates animal-level excitatory and inhibitory proportions among typed Npsr1-positive POA nuclei from GSE243489. Each animal’s denominator is its excitatory-plus-inhibitory count. Group summaries give equal weight to animals.
+
+## Run
 
 ```sh
 python -m figures.figure_s6.analyze --config figures/figure_s6/job.json
 ```
 
-Supply the listed final-analysis tables separately. The job JSON contains no observations. Paths are relative to the current working directory. Choose a new results directory for each run.
+Run from the repository root. Set input paths and the output directory in the job file.
 
-| Task | Separate input | Operation | Required columns |
+## Inputs and tasks
+
+| Task | Input | Operation | Columns |
 | --- | --- | --- | --- |
-| `identity` | `data/figure_s6_typed_counts.csv` | `identity_proportions` | `unit_id`, `excitatory`, `inhibitory` |
+| `identity` | data/figure_s6_typed_counts.csv | `identity_proportions` | `unit_id`, `excitatory`, `inhibitory` |
 
-Use final animal-level typed Npsr1-positive counts from GSE243489. The denominator is excitatory plus inhibitory nuclei within each animal, and animals receive equal weight. Upstream UMI detection/classification is described in METHODS.md; raw sequencing data are not bundled. This is final S6, although older source code calls this S5b and older Slides call it S7.
+## Outputs
 
-See `METHODS.md` for units, missingness, pairing, exact-test assumptions and validation limits. Histological images, raw recordings, video tracking and artwork assembly are outside these numerical entry points.
+The workflow writes derived values, group summaries and statistical comparisons to the configured output directory. See [analysis methods](../../METHODS.md) for units, pairing and statistical details.

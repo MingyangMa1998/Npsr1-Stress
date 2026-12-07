@@ -1,4 +1,4 @@
-"""Final Figure 1 methods using separately supplied participant measurements."""
+"""Human sleep and resilience comparisons, CCA and confidence bands."""
 import numpy as np
 import pandas as pd
 from scipy import stats

@@ -1,116 +1,101 @@
-# Input and analysis conventions
+# Analysis methods and input formats
 
-## Common final-analysis tables
+## Table conventions
 
-Every job lists its exact columns. `unit_id` is a separately supplied stable
-participant, animal or cell identifier; the experimental unit is explicitly
-recorded per comparison. `group` values must match the job JSON exactly.
-`endpoint` distinguishes measures and acquisition contexts. `value` has the
-unit described by the Figure README. Table preparation must preserve group,
-batch and pairing metadata. When short animal names recur across acquisition
-rounds, combine round and animal into a globally unique ID before analysis.
-No animal-selection procedure is inferred here.
+Each Figure job lists the expected columns, input paths and comparison settings.
+`unit_id` identifies the participant, mouse or cell used as the experimental unit.
+Use a unique identifier across acquisition rounds; preserve the same identifier
+for repeated measurements. `group`, `condition` and `endpoint` identify the
+comparison levels and outcome. Measurement units are specified in each Figure
+README. Paths in job files are relative to the repository root.
 
-Only final-analysis tables are accepted. No duplicate unit/endpoint records
-are treated as replicates. Incomplete pairs, missing inferential measurements,
-sample-size mismatches and unexpected columns stop the job. Undefined ratios
-remain NaN in the ratio helper; they must not be replaced by zero. Inference
-does not silently drop those rows. Group summaries use arithmetic means,
-sample SD and SEM; SEM is undefined for n < 2.
+Summaries use arithmetic means, sample SD and SEM. Each experimental unit
+contributes one value per endpoint. SEM is undefined for a single observation.
+Ratios use the specified numerator and denominator; a zero denominator produces
+an undefined value. Inference checks that observations are finite, pairs are
+complete and experimental units are unique within each comparison.
 
-## Statistical methods
+## Statistical comparisons
 
-Tests are two-sided. `welch` uses unequal variances; `student` uses pooled
-variances; `paired_t` aligns exact unit IDs. Exact Mann–Whitney comparisons
-require no ties; exact Wilcoxon comparisons require nonzero untied absolute
-paired differences. The adapters stop when these assumptions fail, rather
-than silently switching to an asymptotic method. Human group comparisons use
-asymptotic Mann–Whitney with tie and continuity corrections. Test direction
-and mean differences are a minus b as declared by each comparison.
+Tests are two-sided. `welch` uses unequal group variances and `student` uses
+pooled variances. `paired_t` aligns observations by experimental-unit ID.
+Exact Mann–Whitney comparisons require untied observations. Exact Wilcoxon
+comparisons require nonzero, untied absolute paired differences. Human group
+comparisons use asymptotic Mann–Whitney tests with tie and continuity corrections.
+Effects are reported as level a minus level b, as defined in each comparison.
 
-Independent exact permutation tests enumerate all allocations and compare
-absolute differences in means. POA arm-time tests enumerate labels within
-acquisition batches, preserving batch-specific group sizes, and use a group
-coefficient after within-batch centering. Conditional exchangeability is an
-assumption. Exact enumeration has an explicit computation limit; no automatic
-Monte Carlo replacement is made. All raw P values remain separate from
-adjusted P values. Holm adjustment acts only within each declared family.
-Most final mouse comparisons are unadjusted; the four S3 comparisons form one
-Holm family. No interaction test is inferred from separate endpoint tests.
+Independent exact permutation tests enumerate group-label allocations and use
+the absolute difference in group means. POA arm-time tests preserve group sizes
+within acquisition batches and use the group coefficient after within-batch
+centering. Their interpretation assumes conditional exchangeability within batch.
+Job files specify the enumeration limit and the comparison family.
 
-## Sleep and paired changes
+Holm correction is applied within declared families: four human group comparisons,
+four CCA first-root tests and the four Supplementary Figure S3 comparisons.
+Other configured mouse comparisons report unadjusted P values. Raw and adjusted
+P values have distinct output columns.
 
-Scored-bin inputs provide observed stage minutes and valid observed minutes,
-explicit interval bounds in minutes and verified condition/stage labels.
-There is no automatic scoring, padding, smoothing, interpolation, origin shift
-or baseline-day selection. Bins cannot overlap or straddle requested interval
-boundaries. Stage percentages equal 100 × sum(stage minutes)/sum(observed
-minutes), and hours equal summed stage minutes/60. Partial coverage is reported;
-it is never extrapolated to a full interval. Figure 6 requests complete coverage.
-Input stages and conditions must be restricted to the described workflow.
-Do not concatenate cohorts with overlapping local IDs.
+## Sleep–wake analysis
 
-For S5/S7, baseline references are mouse-specific. Dark changes are D1 minus BL
-in minutes. The reusable `paired_change` function uses declared keys (normally
-unit_id, group and stage), validates one observation per condition and preserves
-exact pairing. Do not pair independent treatment groups or sort observations
-by value to manufacture pairs. Time-course inference is not performed.
+Scored-bin tables contain `start_min`, `end_min`, `stage_minutes` and
+`observed_minutes`, together with mouse, group, condition and stage labels.
+Bin times use the recording’s verified time origin. Bins must be non-overlapping
+and align with requested interval boundaries. Interval duration is the sum of
+observed stage minutes; hours equal minutes divided by 60. Stage percentage is
+100 × summed stage minutes / summed observed minutes. Coverage is reported for
+each interval, and Figure 6 jobs check complete interval coverage.
 
-The unchanged historical `sleep_metrics` utility normalizes W/N/R aliases and
-maps unrecognized stages to UNK. Percentages use W+N+R as denominator. Its
-transition function removes UNK first and can therefore bridge unknown epochs;
-it does not check timestamp gaps. Sleep bout count is NREM bouts plus REM bouts,
-not merged continuous-sleep bouts. This utility is not the default bin adapter.
+For paired baseline contrasts, BL is each mouse’s reference recording. Dark-phase
+change is D1 minus BL in minutes. The `paired_change` function matches declared
+identifier keys and validates one measurement per condition.
 
-## Human Figure 1
+The `sleep_metrics` utility normalizes W/N/R stage aliases and represents
+unrecognized stages as UNK. Stage percentages use W+N+R time as the denominator.
+Transition counts are calculated after removing UNK epochs, so transitions can
+span unknown intervals. Sleep bout count is the sum of NREM and REM bout counts.
 
-Complete-case definitions differ between b, c and d, matching the final Methods.
-Four group comparisons form one Holm family. CCA standardizes by sample SD,
-whitens block covariance and fits the first mode by SVD. Pooled parameters set
-all displayed canonical coordinates. The four first-root tests (pooled,
-group-centered, FNSS, unaffected) use 99,999 psychological-block row permutations
-and a (b+1)/(draws+1) P value; group-centered permutations remain within groups.
-They form a second Holm family. Fixed-coordinate bands use 10,000 paired
-participant bootstrap fits stratified by group, with seed 20260923. Unchanged
-historical fitting/resampling functions are extracted without their historical
-reference results. Human participant records are treated as independent.
+## Human sleep and resilience
 
-## Histology, tracing and cell identity
+Figure 1b uses complete sleep-duration/ESS pairs; c uses complete CD-RISC-10/PHQ-8
+pairs; d uses complete cases across all four variables. Group summaries include
+means, SD and unadjusted 95% Student-t confidence intervals. Bounded marginal
+densities use a common pooled within-group bandwidth, reflected Gaussian kernels
+and unit-integral normalization over each scale.
 
-Figure 5f sums bilateral c-Fos counts within each section and averages retained
-final-analysis sections within mouse; mice receive equal weight. Section counts
-are not independent animals. The historical `histology_counts` utility instead
-supports VGLUT2/c-Fos annotation ledgers and is not a substitute for this endpoint.
-The ratio-of-sums utility from the previous draft is not silently substituted
-for the final NPS/saline comparison.
+CCA standardizes variables using sample SD, whitens block covariance and fits
+the first canonical mode by SVD. All displayed scores use pooled means, scales
+and weights. First-root significance uses 99,999 psychological-block row
+permutations for pooled, group-centered, FNSS and unaffected analyses. Group-centered
+permutations remain within groups. Permutation P values are (b+1)/(draws+1).
+Fixed-coordinate confidence bands use 10,000 paired participant bootstrap fits,
+stratified by group, with seed 20260923. Participant records are the analysis unit.
 
-Figure 5a consolidates already background-corrected signal/exposure contributions
-by region and reports the top 20. The separately prepared input must preserve
-the verified anatomical consolidation, background and exposure corrections.
-Saturated signals are lower bounds; this is not an animal-population comparison.
+## Histology, projection signals and cell identity
 
-Final S6 accepts per-animal excitatory/inhibitory Npsr1-positive nucleus counts.
-Npsr1 detection is at least one UMI. Inhibitory typing detects Gad1, Gad2 or
-Slc32a1 without Slc17a6/Slc17a8; excitatory typing uses the converse. The adapter
-starts after typing and uses E+I as each animal’s denominator, then computes
-unweighted animal-level percentages and SEM. No nucleus is treated as a mouse.
+Figure 5f sums left and right LHb c-Fos counts within section, then averages
+sections within mouse. Mice receive equal weight in group summaries. The
+`histology_counts` utility manages VGLUT2/c-Fos ROI annotations and count ledgers.
+
+Figure 5a divides background-corrected regional signal contributions by exposure
+time, consolidates them by region and reports the 20 highest signals. This is a
+descriptive summary from one traced mouse; saturated signals are lower bounds.
+
+Supplementary Figure S6 calculates excitatory and inhibitory percentages among
+typed Npsr1-positive nuclei within each animal, then summarizes animals with
+equal weights. Npsr1 detection requires at least one UMI. Inhibitory typing detects
+Gad1, Gad2 or Slc32a1 without Slc17a6/Slc17a8; excitatory typing uses the converse.
 
 ## Electrophysiology
 
-Figure 4o and S8 use final cell-level baseline-normalized or membrane-change
-measurements. Student tests and Pearson correlation match the stated manuscript
-analysis. Cells originate from shared mice; animal clustering is not modeled.
-The S8 band is the nominal 95% confidence interval for the fitted OLS mean,
-not for individual cell predictions. Baseline values and waveform extraction
-remain upstream. No raw electrophysiology file is included.
+Figure 4o and Supplementary Figure S8 use cell-level normalized firing, sAHP and
+membrane-potential measurements. Group comparisons use Student’s t-tests.
+Association analysis uses Pearson correlation and an OLS fit with a nominal
+pointwise 95% confidence interval for the fitted mean. Cells originate from
+shared mice; these calculations use the cell as the unit and do not model
+animal-level clustering.
 
-## Scope of reproducibility
+## Output files
 
-This curation does not rerun historical source scripts or change their results.
-Selected pure functions are unchanged; numerical adapters refactor calculations
-into explicit file-driven interfaces and validate assumptions. Portability,
-pairing, exact-permutation logic and selected retained-table comparisons are
-checked separately. The complete manuscript, local inventory, raw inputs,
-historical reconciliation records and unpublished output snapshots stay outside
-the release. No claim of full manuscript reproduction is made without the
-necessary separately supplied final-analysis inputs and per-workflow validation.
+Each run writes derived values, group summaries and comparison results as CSV
+tables. `executed_job.json` records the configuration; `provenance.json` records
+input and code hashes, software versions and method references.

@@ -1,17 +1,21 @@
 # Supplementary Figure S3: Baseline chemogenetic EPM controls
 
-Run from the repository root:
+Compares post-CNO EPM arm times between hM4Di and mCherry and between hM3Dq and mCherry. The four endpoint-by-construct Welch comparisons form one Holm correction family. Arm times are measured in seconds.
+
+## Run
 
 ```sh
 python -m figures.figure_s3.analyze --config figures/figure_s3/job.json
 ```
 
-Supply the listed final-analysis tables separately. The job JSON contains no observations. Paths are relative to the current working directory. Choose a new results directory for each run.
+Run from the repository root. Set input paths and the output directory in the job file.
 
-| Task | Separate input | Operation | Required columns |
+## Inputs and tasks
+
+| Task | Input | Operation | Columns |
 | --- | --- | --- | --- |
-| `arm_times` | `data/figure_s3_endpoints.csv` | `long_table` | `unit_id`, `group`, `endpoint`, `value` |
+| `arm_times` | data/figure_s3_endpoints.csv | `long_table` | `unit_id`, `group`, `endpoint`, `value` |
 
-All supplied times are post-CNO values in seconds. The four endpoint-by-construct comparisons form one Holm family; they are distinct from paired Saline/CNO ratio tests in Figure 3.
+## Outputs
 
-See `METHODS.md` for units, missingness, pairing, exact-test assumptions and validation limits. Histological images, raw recordings, video tracking and artwork assembly are outside these numerical entry points.
+The workflow writes derived values, group summaries and statistical comparisons to the configured output directory. See [analysis methods](../../METHODS.md) for units, pairing and statistical details.

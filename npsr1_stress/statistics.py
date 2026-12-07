@@ -1,4 +1,4 @@
-"""Explicit two-sided tests; methods and comparison families come from job files."""
+"""Two-sided statistical comparisons and Holm correction."""
 from itertools import combinations, product
 from math import comb
 import numpy as np
@@ -72,7 +72,7 @@ def batch_permutation(frame, group_a, group_b, max_allocations=1000000):
 
 
 def compare(frame, job):
-    """Compare declared groups or paired conditions, preserving exact unit IDs."""
+    """Compare groups or match paired measurements by ID."""
     d = frame.copy()
     for key, value in job.get('where', {}).items():
         d = d[d[key].eq(value)]
@@ -83,7 +83,7 @@ def compare(frame, job):
         raise ValueError('Two distinct comparison levels are required')
     d = d[d[factor].isin([a_name, b_name])]
     if d.value.isna().any() or not np.isfinite(d.value).all():
-        raise ValueError('A comparison contains undefined values; no automatic row removal')
+        raise ValueError('Comparison values must be finite')
     paired = method in ('paired_t', 'wilcoxon_exact')
     if d.duplicated(['unit_id', factor]).any():
         raise ValueError('More than one value per experimental unit and comparison level')

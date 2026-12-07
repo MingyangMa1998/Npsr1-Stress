@@ -1,65 +1,57 @@
 # Npsr1-Stress
 
-Data-free numerical analysis code organized against the author-designated final
-**Npsr1-Stress Paper Manuscript**, read on 7 December 2026. Main Figures 1–6 and
-Supplementary Figures S1–S8 have separate entry points and job files.
+Python analysis workflows accompanying the Npsr1-Stress study, organized by
+main Figures 1–6 and Supplementary Figures S1–S8.
 
-## Install and run
+## Setup
 
-Use Python 3.10 or later in a dedicated environment, then run from this repository:
+Use Python 3.10 or later. Install the dependencies from the repository root:
 
 ```sh
 python -m pip install -r requirements.txt
+```
+
+## Run an analysis
+
+Each Figure directory contains an `analyze.py` entry point, a `job.json`
+configuration and a README describing the analysis and input columns.
+Set the input paths and output directory in the job file, then run, for example:
+
+```sh
 python -m figures.figure_02.analyze --config figures/figure_02/job.json
 ```
 
-Supply the documented final-analysis CSV tables separately under local `data/`.
-Those files are intentionally absent and ignored by Git. Choose a new `output`
-directory for each run. Each job writes derived values, actual n, summaries,
-explicit test results, the executed job and input/module hashes into `results/`.
-No script downloads data, scans recording folders, or modifies a manuscript.
+Results include derived measurements, group means and SEM, statistical
+comparisons, the executed configuration and software/input hashes.
 
-The job files specify comparison methods, sample sizes where verified, and
-multiplicity families. They contain no experimental measurements, original
-recordings, microscopy, participant/animal lists, selection ledgers or embedded
-P values. EEG and behavior upstream repositories remain null as requested.
+## Analyses by Figure
 
-## What this release does
+| Figure | Analysis |
+| --- | --- |
+| [Figure 1](figures/figure_01/README.md) | Human sleep and resilience |
+| [Figure 2](figures/figure_02/README.md) | Chronic-stress behavior |
+| [Figure 3](figures/figure_03/README.md) | Regional screen and baseline POA manipulations |
+| [Figure 4](figures/figure_04/README.md) | POA signaling, behavior, sleep and firing |
+| [Figure 5](figures/figure_05/README.md) | POA projections and LHb-related endpoints |
+| [Figure 6](figures/figure_06/README.md) | Post-stress recovery endpoints and sleep |
+| [Supplementary Figure S1](figures/figure_s1/README.md) | Baseline behavior |
+| [Supplementary Figure S2](figures/figure_s2/README.md) | Regional TeNT EPM controls |
+| [Supplementary Figure S3](figures/figure_s3/README.md) | Baseline chemogenetic EPM controls |
+| [Supplementary Figure S4](figures/figure_s4/README.md) | NREM and REM after restraint |
+| [Supplementary Figure S5](figures/figure_s5/README.md) | Post-SDS sleep and within-mouse baseline contrasts |
+| [Supplementary Figure S6](figures/figure_s6/README.md) | POA Npsr1 cell identity |
+| [Supplementary Figure S7](figures/figure_s7/README.md) | Sleep after local WT or Y206H expression |
+| [Supplementary Figure S8](figures/figure_s8/README.md) | Additional electrophysiological responses |
 
-These are cleaned numerical adapters and selected unchanged utility functions.
-Machine-specific historical scripts are not copied wholesale. Runtime numerical
-checks do not establish that all manuscript values have been independently
-reproduced. See `VALIDATION.md` for completed checks and their scope.
-Final per-figure comparison against separately supplied verified tables remains
-necessary before calling an individual workflow an exact reproduction.
+## Shared functions
 
-Raw EEG scoring, video tracking, image registration, raw-image quantification,
-waveform extraction, and artwork/Slides editing are outside this release. The
-tracing adapter starts with already background-corrected regional signals;
-sleep adapters start with final scored-bin summaries. Existing shared plotting
-dependencies remain external; no second plotting implementation is introduced.
+`npsr1_stress/` contains statistical tests, interval and paired-change calculations,
+human CCA and density estimation, sleep-stage summaries, photometry window
+metrics and histology count utilities. See [METHODS.md](METHODS.md) for calculation
+definitions and experimental-unit conventions.
 
-`FIGURE_MAP.json` is the final-numbering index; `SOURCE_MAP.json` identifies
-unchanged extracted functions by source hash; `manuscript_reference.json`
-records the manuscript revision. `ADAPTER_PROVENANCE.json` records historical
-calculation-reference hashes without bundling their record lists or run snapshots.
-`MANIFEST_SHA256.json` lists every permitted
-release file except itself. Run `python check_release.py` before packaging.
+## Tests
 
-## Figure entry points
-
-
-- [Figure 1: Human sleep and resilience](figures/figure_01/README.md)
-- [Figure 2: Chronic-stress behavior](figures/figure_02/README.md)
-- [Figure 3: Regional screen and baseline POA manipulations](figures/figure_03/README.md)
-- [Figure 4: POA signaling, behavior, sleep and firing](figures/figure_04/README.md)
-- [Figure 5: POA projections and LHb-related endpoints](figures/figure_05/README.md)
-- [Figure 6: Post-stress recovery endpoints and sleep](figures/figure_06/README.md)
-- [Supplementary Figure S1: Baseline behavior](figures/figure_s1/README.md)
-- [Supplementary Figure S2: Regional TeNT EPM controls](figures/figure_s2/README.md)
-- [Supplementary Figure S3: Baseline chemogenetic EPM controls](figures/figure_s3/README.md)
-- [Supplementary Figure S4: NREM and REM after restraint](figures/figure_s4/README.md)
-- [Supplementary Figure S5: Post-SDS sleep and within-mouse baseline contrasts](figures/figure_s5/README.md)
-- [Supplementary Figure S6: POA Npsr1 cell identity](figures/figure_s6/README.md)
-- [Supplementary Figure S7: Sleep after local WT or Y206H expression](figures/figure_s7/README.md)
-- [Supplementary Figure S8: Additional electrophysiological responses](figures/figure_s8/README.md)
+```sh
+python -B -m unittest discover -s tests -v
+```

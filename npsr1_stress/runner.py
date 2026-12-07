@@ -1,4 +1,4 @@
-"""Read separate final-analysis inputs and write numerical results to a new run."""
+"""Run configured Figure analyses and save numerical results."""
 import argparse
 import hashlib
 import json
@@ -69,7 +69,7 @@ def run(config_path, figure):
             frame = computed[task['from_task']]['values'].copy()
         else:
             path = Path(task['input']).resolve()
-            # Only an explicitly declared input file is read; never scan data folders.
+            # Read the input table declared by this task.
             frame = pd.read_csv(path, dtype={k: str for k in task['string_columns']})
             inputs[str(path)] = sha(path)
         allowed = set(task['columns'])
@@ -87,15 +87,14 @@ def run(config_path, figure):
     provenance = dict(figure=figure, input_sha256=inputs, config_sha256=sha(config_path),
         module_sha256=modules, python=platform.python_version(), numpy=np.__version__,
         pandas=pd.__version__, scipy=scipy.__version__,
-        methods='METHODS.md and explicit comparison families in executed_job.json',
-        interpretation='Numerical adapter run; comparison with preserved manuscript results is required before claiming exact reproduction.')
+        methods='METHODS.md and comparison families in executed_job.json')
     (out/'provenance.json').write_text(json.dumps(provenance, indent=2)+'\n', encoding='utf-8')
     print(out)
     return computed
 
 
 def main(figure):
-    parser = argparse.ArgumentParser(description=f'{figure}: final-analysis tables to numerical results')
+    parser = argparse.ArgumentParser(description=f'{figure}: analysis workflow')
     parser.add_argument('--config', required=True, type=Path)
     args = parser.parse_args()
     run(args.config, figure)

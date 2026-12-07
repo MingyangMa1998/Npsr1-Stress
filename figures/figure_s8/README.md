@@ -1,18 +1,22 @@
 # Supplementary Figure S8: Additional electrophysiological responses
 
-Run from the repository root:
+Analyzes sAHP amplitude relative to baseline, membrane-potential change and their relationship to normalized firing. Uses cell-level Student’s t-tests and Pearson correlation, with an OLS fitted line and pointwise 95% confidence interval for its mean.
+
+## Run
 
 ```sh
 python -m figures.figure_s8.analyze --config figures/figure_s8/job.json
 ```
 
-Supply the listed final-analysis tables separately. The job JSON contains no observations. Paths are relative to the current working directory. Choose a new results directory for each run.
+Run from the repository root. Set input paths and the output directory in the job file.
 
-| Task | Separate input | Operation | Required columns |
+## Inputs and tasks
+
+| Task | Input | Operation | Columns |
 | --- | --- | --- | --- |
-| `cell_endpoints` | `data/figure_s8_endpoints.csv` | `long_table` | `unit_id`, `group`, `endpoint`, `value` |
-| `correlation` | `data/figure_s8_cell_pairs.csv` | `correlation` | `unit_id`, `x`, `y` |
+| `cell_endpoints` | data/figure_s8_endpoints.csv | `long_table` | `unit_id`, `group`, `endpoint`, `value` |
+| `correlation` | data/figure_s8_cell_pairs.csv | `correlation` | `unit_id`, `x`, `y` |
 
-sAHP is percent of pre-drug baseline; membrane change is mV. Correlation x is membrane change and y is firing percent of baseline. These are cell-level summaries from shared mice; no animal-cluster model is fitted, matching the stated manuscript analysis. The fitted band is a nominal pointwise confidence interval for the mean, not a prediction interval.
+## Outputs
 
-See `METHODS.md` for units, missingness, pairing, exact-test assumptions and validation limits. Histological images, raw recordings, video tracking and artwork assembly are outside these numerical entry points.
+The workflow writes derived values, group summaries and statistical comparisons to the configured output directory. See [analysis methods](../../METHODS.md) for units, pairing and statistical details.

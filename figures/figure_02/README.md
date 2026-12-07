@@ -1,18 +1,22 @@
 # Figure 2: Chronic-stress behavior
 
-Run from the repository root:
+Summarizes body-weight change and EPM and social-interaction endpoints after chronic restraint or social defeat stress. Compares WT and Y206H mice using Welch’s t-tests. EPM and social-zone times are in seconds; open/closed and social/corner ratios are dimensionless. Body-weight changes are relative to each mouse’s initial weight; digitized day-14 estimates retain their approximate precision.
+
+## Run
 
 ```sh
 python -m figures.figure_02.analyze --config figures/figure_02/job.json
 ```
 
-Supply the listed final-analysis tables separately. The job JSON contains no observations. Paths are relative to the current working directory. Choose a new results directory for each run.
+Run from the repository root. Set input paths and the output directory in the job file.
 
-| Task | Separate input | Operation | Required columns |
+## Inputs and tasks
+
+| Task | Input | Operation | Columns |
 | --- | --- | --- | --- |
-| `endpoints` | `data/figure02_endpoints.csv` | `long_table` | `unit_id`, `group`, `endpoint`, `value` |
-| `body_weight` | `data/figure02_weight.csv` | `long_table` | `unit_id`, `group`, `endpoint`, `value`, `day` |
+| `endpoints` | data/figure02_endpoints.csv | `long_table` | `unit_id`, `group`, `endpoint`, `value` |
+| `body_weight` | data/figure02_weight.csv | `long_table` | `unit_id`, `group`, `endpoint`, `value`, `day` |
 
-Endpoint names: epm_crs_open/closed/ratio, epm_sds_open/closed/ratio, social_sds_social/corner/ratio. Time measures are seconds; ratios are dimensionless. Body-weight values must be the verified change relative to each mouse’s initial weight. Digitized historical day-14 values remain approximate; no image digitization is repeated. Baseline/chronic cohorts are independent. Original mouse-behavior scripts under Figure1 belong here, not to final Figure 1.
+## Outputs
 
-See `METHODS.md` for units, missingness, pairing, exact-test assumptions and validation limits. Histological images, raw recordings, video tracking and artwork assembly are outside these numerical entry points.
+The workflow writes derived values, group summaries and statistical comparisons to the configured output directory. See [analysis methods](../../METHODS.md) for units, pairing and statistical details.

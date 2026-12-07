@@ -1,4 +1,4 @@
-# Local data and generated files are never release inputs.
+# Analysis inputs and generated outputs
 data/
 raw_data/
 outputs/

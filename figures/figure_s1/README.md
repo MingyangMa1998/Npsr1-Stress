@@ -1,17 +1,21 @@
 # Supplementary Figure S1: Baseline behavior
 
-Run from the repository root:
+Summarizes baseline EPM, open-field and social-interaction measures. Welch’s t-tests compare genotypes for the EPM ratio, social-zone time, corner time and social/corner ratio. EPM component times and open-field endpoints are summarized descriptively.
+
+## Run
 
 ```sh
 python -m figures.figure_s1.analyze --config figures/figure_s1/job.json
 ```
 
-Supply the listed final-analysis tables separately. The job JSON contains no observations. Paths are relative to the current working directory. Choose a new results directory for each run.
+Run from the repository root. Set input paths and the output directory in the job file.
 
-| Task | Separate input | Operation | Required columns |
+## Inputs and tasks
+
+| Task | Input | Operation | Columns |
 | --- | --- | --- | --- |
-| `baseline` | `data/figure_s1_endpoints.csv` | `long_table` | `unit_id`, `group`, `endpoint`, `value` |
+| `baseline` | data/figure_s1_endpoints.csv | `long_table` | `unit_id`, `group`, `endpoint`, `value` |
 
-EPM open/closed component times and all open-field measures are descriptive. Only epm_ratio, social_time, corner_time and social_ratio receive the final-manuscript Welch comparisons.
+## Outputs
 
-See `METHODS.md` for units, missingness, pairing, exact-test assumptions and validation limits. Histological images, raw recordings, video tracking and artwork assembly are outside these numerical entry points.
+The workflow writes derived values, group summaries and statistical comparisons to the configured output directory. See [analysis methods](../../METHODS.md) for units, pairing and statistical details.
