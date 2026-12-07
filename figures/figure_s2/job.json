@@ -1,0 +1,195 @@
+{
+  "figure": "Supplementary Figure S2",
+  "output": "results/figure_s2/run_01",
+  "tasks": [
+    {
+      "id": "regional_controls",
+      "kind": "long_table",
+      "input": "data/figure_s2_endpoints.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "value",
+        "region",
+        "batch"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "region",
+        "batch"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group",
+        "region"
+      ],
+      "comparisons": [
+        {
+          "id": "ACC_open_time",
+          "method": "student",
+          "a": "Cre",
+          "b": "WT",
+          "where": {
+            "region": "ACC",
+            "endpoint": "open_time"
+          },
+          "factor": "group",
+          "family": "ACC_open_time",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": "ACC_closed_time",
+          "method": "student",
+          "a": "Cre",
+          "b": "WT",
+          "where": {
+            "region": "ACC",
+            "endpoint": "closed_time"
+          },
+          "factor": "group",
+          "family": "ACC_closed_time",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": "ACC_ratio",
+          "method": "student",
+          "a": "Cre",
+          "b": "WT",
+          "where": {
+            "region": "ACC",
+            "endpoint": "ratio"
+          },
+          "factor": "group",
+          "family": "ACC_ratio",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": "BLA_open_time",
+          "method": "student",
+          "a": "Cre",
+          "b": "WT",
+          "where": {
+            "region": "BLA",
+            "endpoint": "open_time"
+          },
+          "factor": "group",
+          "family": "BLA_open_time",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": "BLA_closed_time",
+          "method": "student",
+          "a": "Cre",
+          "b": "WT",
+          "where": {
+            "region": "BLA",
+            "endpoint": "closed_time"
+          },
+          "factor": "group",
+          "family": "BLA_closed_time",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": "BLA_ratio",
+          "method": "student",
+          "a": "Cre",
+          "b": "WT",
+          "where": {
+            "region": "BLA",
+            "endpoint": "ratio"
+          },
+          "factor": "group",
+          "family": "BLA_ratio",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": "POA_open_time",
+          "method": "permutation_within_batch",
+          "a": "Cre",
+          "b": "WT",
+          "where": {
+            "region": "POA",
+            "endpoint": "open_time"
+          },
+          "factor": "group",
+          "family": "POA_open_time",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            8,
+            10
+          ]
+        },
+        {
+          "id": "POA_closed_time",
+          "method": "permutation_within_batch",
+          "a": "Cre",
+          "b": "WT",
+          "where": {
+            "region": "POA",
+            "endpoint": "closed_time"
+          },
+          "factor": "group",
+          "family": "POA_closed_time",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            8,
+            10
+          ]
+        },
+        {
+          "id": "POA_distance",
+          "method": "mannwhitney_exact",
+          "a": "Cre",
+          "b": "WT",
+          "where": {
+            "region": "POA",
+            "endpoint": "distance"
+          },
+          "factor": "group",
+          "family": "POA_distance",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            8,
+            10
+          ]
+        }
+      ]
+    }
+  ]
+}

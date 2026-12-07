@@ -1,0 +1,100 @@
+[
+  {
+    "figure": "Figure 1",
+    "title": "Human sleep and resilience",
+    "entry_point": "figures/figure_01/analyze.py",
+    "configuration": "figures/figure_01/job.json",
+    "status": "Data-free numerical adapter; final numerical validation status is recorded separately."
+  },
+  {
+    "figure": "Figure 2",
+    "title": "Chronic-stress behavior",
+    "entry_point": "figures/figure_02/analyze.py",
+    "configuration": "figures/figure_02/job.json",
+    "status": "Data-free numerical adapter; final numerical validation status is recorded separately."
+  },
+  {
+    "figure": "Figure 3",
+    "title": "Regional screen and baseline POA manipulations",
+    "entry_point": "figures/figure_03/analyze.py",
+    "configuration": "figures/figure_03/job.json",
+    "status": "Data-free numerical adapter; final numerical validation status is recorded separately."
+  },
+  {
+    "figure": "Figure 4",
+    "title": "POA signaling, behavior, sleep and firing",
+    "entry_point": "figures/figure_04/analyze.py",
+    "configuration": "figures/figure_04/job.json",
+    "status": "Data-free numerical adapter; final numerical validation status is recorded separately."
+  },
+  {
+    "figure": "Figure 5",
+    "title": "POA projections and LHb-related endpoints",
+    "entry_point": "figures/figure_05/analyze.py",
+    "configuration": "figures/figure_05/job.json",
+    "status": "Data-free numerical adapter; final numerical validation status is recorded separately."
+  },
+  {
+    "figure": "Figure 6",
+    "title": "Post-stress recovery endpoints and sleep",
+    "entry_point": "figures/figure_06/analyze.py",
+    "configuration": "figures/figure_06/job.json",
+    "status": "Data-free numerical adapter; final numerical validation status is recorded separately."
+  },
+  {
+    "figure": "Supplementary Figure S1",
+    "title": "Baseline behavior",
+    "entry_point": "figures/figure_s1/analyze.py",
+    "configuration": "figures/figure_s1/job.json",
+    "status": "Data-free numerical adapter; final numerical validation status is recorded separately."
+  },
+  {
+    "figure": "Supplementary Figure S2",
+    "title": "Regional TeNT EPM controls",
+    "entry_point": "figures/figure_s2/analyze.py",
+    "configuration": "figures/figure_s2/job.json",
+    "status": "Data-free numerical adapter; final numerical validation status is recorded separately."
+  },
+  {
+    "figure": "Supplementary Figure S3",
+    "title": "Baseline chemogenetic EPM controls",
+    "entry_point": "figures/figure_s3/analyze.py",
+    "configuration": "figures/figure_s3/job.json",
+    "status": "Data-free numerical adapter; final numerical validation status is recorded separately."
+  },
+  {
+    "figure": "Supplementary Figure S4",
+    "title": "NREM and REM after restraint",
+    "entry_point": "figures/figure_s4/analyze.py",
+    "configuration": "figures/figure_s4/job.json",
+    "status": "Data-free numerical adapter; final numerical validation status is recorded separately."
+  },
+  {
+    "figure": "Supplementary Figure S5",
+    "title": "Post-SDS sleep and within-mouse baseline contrasts",
+    "entry_point": "figures/figure_s5/analyze.py",
+    "configuration": "figures/figure_s5/job.json",
+    "status": "Data-free numerical adapter; final numerical validation status is recorded separately."
+  },
+  {
+    "figure": "Supplementary Figure S6",
+    "title": "POA Npsr1 cell identity",
+    "entry_point": "figures/figure_s6/analyze.py",
+    "configuration": "figures/figure_s6/job.json",
+    "status": "Data-free numerical adapter; final numerical validation status is recorded separately."
+  },
+  {
+    "figure": "Supplementary Figure S7",
+    "title": "Sleep after local WT or Y206H expression",
+    "entry_point": "figures/figure_s7/analyze.py",
+    "configuration": "figures/figure_s7/job.json",
+    "status": "Data-free numerical adapter; final numerical validation status is recorded separately."
+  },
+  {
+    "figure": "Supplementary Figure S8",
+    "title": "Additional electrophysiological responses",
+    "entry_point": "figures/figure_s8/analyze.py",
+    "configuration": "figures/figure_s8/job.json",
+    "status": "Data-free numerical adapter; final numerical validation status is recorded separately."
+  }
+]

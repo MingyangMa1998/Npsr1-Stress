@@ -1,0 +1,125 @@
+{
+  "figure": "Supplementary Figure S4",
+  "output": "results/figure_s4/run_01",
+  "tasks": [
+    {
+      "id": "figure_s4",
+      "kind": "sleep_intervals",
+      "input": "data/figure_s4_bins.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "condition",
+        "stage",
+        "start_min",
+        "end_min",
+        "stage_minutes",
+        "observed_minutes"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "condition",
+        "stage"
+      ],
+      "windows": [
+        {
+          "name": "light",
+          "start_min": 480,
+          "end_min": 720
+        },
+        {
+          "name": "dark",
+          "start_min": 720,
+          "end_min": 1440
+        }
+      ],
+      "coverage": "observed",
+      "measure": "stage_minutes",
+      "endpoint_prefix": "figure_s4",
+      "stages": [
+        "NREM",
+        "REM"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group",
+        "condition"
+      ],
+      "comparisons": [
+        {
+          "id": "NREM_light",
+          "method": "welch",
+          "a": "hM3Dq",
+          "b": "mCherry",
+          "where": {
+            "endpoint": "figure_s4:NREM:light",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "NREM_light",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            4,
+            4
+          ]
+        },
+        {
+          "id": "NREM_dark",
+          "method": "welch",
+          "a": "hM3Dq",
+          "b": "mCherry",
+          "where": {
+            "endpoint": "figure_s4:NREM:dark",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "NREM_dark",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            4,
+            4
+          ]
+        },
+        {
+          "id": "REM_light",
+          "method": "welch",
+          "a": "hM3Dq",
+          "b": "mCherry",
+          "where": {
+            "endpoint": "figure_s4:REM:light",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "REM_light",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            4,
+            4
+          ]
+        },
+        {
+          "id": "REM_dark",
+          "method": "welch",
+          "a": "hM3Dq",
+          "b": "mCherry",
+          "where": {
+            "endpoint": "figure_s4:REM:dark",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "REM_dark",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            4,
+            4
+          ]
+        }
+      ]
+    }
+  ]
+}

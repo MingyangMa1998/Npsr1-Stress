@@ -1,0 +1,417 @@
+{
+  "figure": "Figure 4",
+  "output": "results/figure_04/run_01",
+  "tasks": [
+    {
+      "id": "photometry",
+      "kind": "long_table",
+      "input": "data/figure04_photometry.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "value",
+        "condition"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "condition"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group",
+        "condition"
+      ],
+      "comparisons": [
+        {
+          "id": "pre_during",
+          "method": "paired_t",
+          "a": "During",
+          "b": "Pre",
+          "where": {},
+          "factor": "condition",
+          "family": "pre_during",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            6,
+            6
+          ]
+        },
+        {
+          "id": "during_post",
+          "method": "paired_t",
+          "a": "Post",
+          "b": "During",
+          "where": {},
+          "factor": "condition",
+          "family": "during_post",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            6,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "epm",
+      "kind": "long_table",
+      "input": "data/figure04_epm.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "value"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "endpoint"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group"
+      ],
+      "comparisons": [
+        {
+          "id": "rs_epm",
+          "method": "mannwhitney_exact",
+          "a": "hM3Dq",
+          "b": "mCherry",
+          "where": {
+            "endpoint": "rs_epm"
+          },
+          "factor": "group",
+          "family": "rs_epm",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            4
+          ]
+        },
+        {
+          "id": "sds_epm",
+          "method": "mannwhitney_exact",
+          "a": "hM3Dq",
+          "b": "mCherry",
+          "where": {
+            "endpoint": "sds_epm"
+          },
+          "factor": "group",
+          "family": "sds_epm",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            10,
+            7
+          ]
+        },
+        {
+          "id": "poa_receptor",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "poa_receptor"
+          },
+          "factor": "group",
+          "family": "poa_receptor",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            9,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "figure04_rs",
+      "kind": "sleep_intervals",
+      "input": "data/figure04_rs_bins.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "condition",
+        "stage",
+        "start_min",
+        "end_min",
+        "stage_minutes",
+        "observed_minutes"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "condition",
+        "stage"
+      ],
+      "windows": [
+        {
+          "name": "light",
+          "start_min": 480,
+          "end_min": 720
+        },
+        {
+          "name": "dark",
+          "start_min": 720,
+          "end_min": 1440
+        }
+      ],
+      "coverage": "observed",
+      "measure": "stage_hours",
+      "endpoint_prefix": "figure04_rs",
+      "stages": [
+        "Wake"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group",
+        "condition"
+      ],
+      "comparisons": [
+        {
+          "id": "Wake_light",
+          "method": "welch",
+          "a": "hM3Dq",
+          "b": "mCherry",
+          "where": {
+            "endpoint": "figure04_rs:Wake:light",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "Wake_light",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            4,
+            4
+          ]
+        },
+        {
+          "id": "Wake_dark",
+          "method": "welch",
+          "a": "hM3Dq",
+          "b": "mCherry",
+          "where": {
+            "endpoint": "figure04_rs:Wake:dark",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "Wake_dark",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "figure04_sds",
+      "kind": "sleep_intervals",
+      "input": "data/figure04_sds_bins.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "condition",
+        "stage",
+        "start_min",
+        "end_min",
+        "stage_minutes",
+        "observed_minutes"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "condition",
+        "stage"
+      ],
+      "windows": [
+        {
+          "name": "light",
+          "start_min": 360,
+          "end_min": 720
+        },
+        {
+          "name": "dark",
+          "start_min": 720,
+          "end_min": 1440
+        }
+      ],
+      "coverage": "observed",
+      "measure": "stage_hours",
+      "endpoint_prefix": "figure04_sds",
+      "stages": [
+        "Wake"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group",
+        "condition"
+      ],
+      "comparisons": [
+        {
+          "id": "Wake_light",
+          "method": "welch",
+          "a": "CNO",
+          "b": "Saline",
+          "where": {
+            "endpoint": "figure04_sds:Wake:light",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "Wake_light",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": "Wake_dark",
+          "method": "welch",
+          "a": "CNO",
+          "b": "Saline",
+          "where": {
+            "endpoint": "figure04_sds:Wake:dark",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "Wake_dark",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "figure04_receptor",
+      "kind": "sleep_intervals",
+      "input": "data/figure04_receptor_bins.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "condition",
+        "stage",
+        "start_min",
+        "end_min",
+        "stage_minutes",
+        "observed_minutes"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "condition",
+        "stage"
+      ],
+      "windows": [
+        {
+          "name": "light",
+          "start_min": 360,
+          "end_min": 720
+        },
+        {
+          "name": "dark",
+          "start_min": 720,
+          "end_min": 1440
+        }
+      ],
+      "coverage": "observed",
+      "measure": "stage_hours",
+      "endpoint_prefix": "figure04_receptor",
+      "stages": [
+        "Wake"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group",
+        "condition"
+      ],
+      "comparisons": [
+        {
+          "id": "Wake_light",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "figure04_receptor:Wake:light",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "Wake_light",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            7,
+            5
+          ]
+        },
+        {
+          "id": "Wake_dark",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "figure04_receptor:Wake:dark",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "Wake_dark",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            7,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "firing",
+      "kind": "long_table",
+      "input": "data/figure04_firing.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "value"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "endpoint"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group"
+      ],
+      "comparisons": [
+        {
+          "id": "firing",
+          "method": "student",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {},
+          "factor": "group",
+          "family": "firing",
+          "correction": "none",
+          "experimental_unit": "cell",
+          "expected_n": [
+            5,
+            5
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "figure": "Supplementary Figure S1",
+  "output": "results/figure_s1/run_01",
+  "tasks": [
+    {
+      "id": "baseline",
+      "kind": "long_table",
+      "input": "data/figure_s1_endpoints.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "value"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "endpoint"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group"
+      ],
+      "comparisons": [
+        {
+          "id": "epm_ratio",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "epm_ratio"
+          },
+          "factor": "group",
+          "family": "epm_ratio",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            9,
+            8
+          ]
+        },
+        {
+          "id": "social_time",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "social_time"
+          },
+          "factor": "group",
+          "family": "social_time",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            6,
+            6
+          ]
+        },
+        {
+          "id": "corner_time",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "corner_time"
+          },
+          "factor": "group",
+          "family": "corner_time",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            6,
+            6
+          ]
+        },
+        {
+          "id": "social_ratio",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "social_ratio"
+          },
+          "factor": "group",
+          "family": "social_ratio",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            6,
+            6
+          ]
+        }
+      ]
+    }
+  ]
+}

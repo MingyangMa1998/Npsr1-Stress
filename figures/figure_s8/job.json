@@ -1,0 +1,76 @@
+{
+  "figure": "Supplementary Figure S8",
+  "output": "results/figure_s8/run_01",
+  "tasks": [
+    {
+      "id": "cell_endpoints",
+      "kind": "long_table",
+      "input": "data/figure_s8_endpoints.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "value"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "endpoint"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group"
+      ],
+      "comparisons": [
+        {
+          "id": "sahp_percent",
+          "method": "student",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "sahp_percent"
+          },
+          "factor": "group",
+          "family": "sahp_percent",
+          "correction": "none",
+          "experimental_unit": "cell",
+          "expected_n": [
+            7,
+            5
+          ]
+        },
+        {
+          "id": "membrane_change_mv",
+          "method": "student",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "membrane_change_mv"
+          },
+          "factor": "group",
+          "family": "membrane_change_mv",
+          "correction": "none",
+          "experimental_unit": "cell",
+          "expected_n": [
+            8,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "correlation",
+      "kind": "correlation",
+      "input": "data/figure_s8_cell_pairs.csv",
+      "columns": [
+        "unit_id",
+        "x",
+        "y"
+      ],
+      "string_columns": [
+        "unit_id"
+      ],
+      "comparisons": []
+    }
+  ]
+}

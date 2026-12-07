@@ -1,0 +1,42 @@
+{
+  "figure": "Figure 1",
+  "output": "results/figure_01/run_01",
+  "tasks": [
+    {
+      "id": "participants",
+      "kind": "human",
+      "input": "data/figure01_participants.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "sleep_duration_free_h",
+        "ess",
+        "cd_risc_10",
+        "phq_8"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group"
+      ],
+      "run_cca": true,
+      "permutations": 99999,
+      "bootstraps": 10000,
+      "seed": 20260923,
+      "expected_n": {
+        "b": {
+          "FNSS": 134,
+          "Unaffected": 40
+        },
+        "c": {
+          "FNSS": 135,
+          "Unaffected": 40
+        },
+        "d": {
+          "FNSS": 134,
+          "Unaffected": 40
+        }
+      },
+      "comparisons": []
+    }
+  ]
+}

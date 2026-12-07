@@ -1,0 +1,340 @@
+{
+  "figure": "Supplementary Figure S7",
+  "output": "results/figure_s7/run_01",
+  "tasks": [
+    {
+      "id": "figure_s7",
+      "kind": "sleep_intervals",
+      "input": "data/figure_s7_bins.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "condition",
+        "stage",
+        "start_min",
+        "end_min",
+        "stage_minutes",
+        "observed_minutes"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "condition",
+        "stage"
+      ],
+      "windows": [
+        {
+          "name": "light",
+          "start_min": 360,
+          "end_min": 720
+        },
+        {
+          "name": "dark",
+          "start_min": 720,
+          "end_min": 1440
+        }
+      ],
+      "coverage": "observed",
+      "measure": "stage_minutes",
+      "endpoint_prefix": "figure_s7",
+      "stages": [
+        "NREM",
+        "REM"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group",
+        "condition"
+      ],
+      "comparisons": [
+        {
+          "id": "NREM_light",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "figure_s7:NREM:light",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "NREM_light",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            7,
+            5
+          ]
+        },
+        {
+          "id": "NREM_dark",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "figure_s7:NREM:dark",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "NREM_dark",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            7,
+            5
+          ]
+        },
+        {
+          "id": "REM_light",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "figure_s7:REM:light",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "REM_light",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            7,
+            5
+          ]
+        },
+        {
+          "id": "REM_dark",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "figure_s7:REM:dark",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "REM_dark",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            7,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paired_dark",
+      "kind": "long_table",
+      "input": "data/figure_s7_paired_dark.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "value",
+        "condition"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "condition"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group",
+        "condition"
+      ],
+      "comparisons": [
+        {
+          "id": "Wake_Y206H",
+          "method": "paired_t",
+          "a": "D1",
+          "b": "BL",
+          "where": {
+            "endpoint": "Wake",
+            "group": "Y206H"
+          },
+          "factor": "condition",
+          "family": "Wake_Y206H",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            7,
+            7
+          ]
+        },
+        {
+          "id": "Wake_WT",
+          "method": "paired_t",
+          "a": "D1",
+          "b": "BL",
+          "where": {
+            "endpoint": "Wake",
+            "group": "WT"
+          },
+          "factor": "condition",
+          "family": "Wake_WT",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": "NREM_Y206H",
+          "method": "paired_t",
+          "a": "D1",
+          "b": "BL",
+          "where": {
+            "endpoint": "NREM",
+            "group": "Y206H"
+          },
+          "factor": "condition",
+          "family": "NREM_Y206H",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            7,
+            7
+          ]
+        },
+        {
+          "id": "NREM_WT",
+          "method": "paired_t",
+          "a": "D1",
+          "b": "BL",
+          "where": {
+            "endpoint": "NREM",
+            "group": "WT"
+          },
+          "factor": "condition",
+          "family": "NREM_WT",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": "REM_Y206H",
+          "method": "paired_t",
+          "a": "D1",
+          "b": "BL",
+          "where": {
+            "endpoint": "REM",
+            "group": "Y206H"
+          },
+          "factor": "condition",
+          "family": "REM_Y206H",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            7,
+            7
+          ]
+        },
+        {
+          "id": "REM_WT",
+          "method": "paired_t",
+          "a": "D1",
+          "b": "BL",
+          "where": {
+            "endpoint": "REM",
+            "group": "WT"
+          },
+          "factor": "condition",
+          "family": "REM_WT",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dark_changes",
+      "kind": "paired_change",
+      "from_task": "paired_dark",
+      "columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "value",
+        "condition"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "condition"
+      ],
+      "keys": [
+        "unit_id",
+        "group",
+        "endpoint"
+      ],
+      "a": "D1",
+      "b": "BL",
+      "summary_by": [
+        "endpoint",
+        "group"
+      ],
+      "comparisons": [
+        {
+          "id": "Wake_change",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "Wake"
+          },
+          "factor": "group",
+          "family": "Wake_change",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            7,
+            5
+          ]
+        },
+        {
+          "id": "NREM_change",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "NREM"
+          },
+          "factor": "group",
+          "family": "NREM_change",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            7,
+            5
+          ]
+        },
+        {
+          "id": "REM_change",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "REM"
+          },
+          "factor": "group",
+          "family": "REM_change",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            7,
+            5
+          ]
+        }
+      ]
+    }
+  ]
+}

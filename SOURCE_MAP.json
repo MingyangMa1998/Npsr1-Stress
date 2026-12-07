@@ -1,0 +1,51 @@
+[
+  {
+    "source_sha256": "2f7a33663dee02b849f32eaf3ee6b298389c019c35777cce9207f7dc13dfa003",
+    "output": "npsr1_stress/cca.py",
+    "functions": [
+      "invsqrt",
+      "fit_cca",
+      "holm",
+      "permutation_test",
+      "ols",
+      "fixed_coordinate_band"
+    ],
+    "treatment": "Selected definitions unchanged; no historical module execution or constants copied."
+  },
+  {
+    "source_sha256": "ddb94fcb3dec55a65f331637c54bb382f6e5ede0bb2b62945d68717a08c0ed16",
+    "output": "npsr1_stress/density.py",
+    "functions": [
+      "common_bandwidth",
+      "reflected_density"
+    ],
+    "treatment": "Selected definitions unchanged; no historical module execution or constants copied."
+  },
+  {
+    "source_sha256": "960b8b363a43a001a73887e0e102c38d424b213ce5629ba77b264b854a771272",
+    "output": "npsr1_stress/sleep_metrics.py",
+    "functions": [
+      "normalize_state_series",
+      "minutes_in_state_series",
+      "safe_div",
+      "count_transitions",
+      "count_bouts",
+      "summarize_interval"
+    ],
+    "treatment": "Selected definitions unchanged; no historical module execution or constants copied."
+  },
+  {
+    "source_sha256": "a59f83ba1f6caec49ad83eeeb4a8d135665c00bc7684bbe7137518e2ed961996",
+    "output": "npsr1_stress/photometry_metrics.py",
+    "functions": [
+      "parse_time",
+      "compute_metrics"
+    ],
+    "treatment": "Selected definitions unchanged; no historical module execution or constants copied."
+  },
+  {
+    "source_sha256": "791201d4558f70dc658e2820829837a0a0403f584d489908de836642c369e8db",
+    "output": "npsr1_stress/histology_counts.py",
+    "treatment": "Unchanged count-ledger utility; not the Figure 5f NPS/saline analysis."
+  }
+]

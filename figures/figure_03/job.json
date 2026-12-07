@@ -1,0 +1,314 @@
+{
+  "figure": "Figure 3",
+  "output": "results/figure_03/run_01",
+  "tasks": [
+    {
+      "id": "screen",
+      "kind": "region_normalize",
+      "input": "data/figure03_screen.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "value",
+        "region"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "region"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group",
+        "region"
+      ],
+      "comparisons": [
+        {
+          "id": "screen_ACC",
+          "method": "mannwhitney_exact",
+          "a": "Cre",
+          "b": "WT",
+          "where": {
+            "region": "ACC"
+          },
+          "factor": "group",
+          "family": "screen_ACC",
+          "correction": "none",
+          "experimental_unit": "mouse"
+        },
+        {
+          "id": "screen_CMT",
+          "method": "student",
+          "a": "Cre",
+          "b": "WT",
+          "where": {
+            "region": "CMT"
+          },
+          "factor": "group",
+          "family": "screen_CMT",
+          "correction": "none",
+          "experimental_unit": "mouse"
+        },
+        {
+          "id": "screen_PVA",
+          "method": "student",
+          "a": "Cre",
+          "b": "WT",
+          "where": {
+            "region": "PVA"
+          },
+          "factor": "group",
+          "family": "screen_PVA",
+          "correction": "none",
+          "experimental_unit": "mouse"
+        },
+        {
+          "id": "screen_DMH",
+          "method": "mannwhitney_exact",
+          "a": "Cre",
+          "b": "WT",
+          "where": {
+            "region": "DMH"
+          },
+          "factor": "group",
+          "family": "screen_DMH",
+          "correction": "none",
+          "experimental_unit": "mouse"
+        },
+        {
+          "id": "screen_DRN",
+          "method": "student",
+          "a": "Cre",
+          "b": "WT",
+          "where": {
+            "region": "DRN"
+          },
+          "factor": "group",
+          "family": "screen_DRN",
+          "correction": "none",
+          "experimental_unit": "mouse"
+        },
+        {
+          "id": "screen_STN",
+          "method": "student",
+          "a": "Cre",
+          "b": "WT",
+          "where": {
+            "region": "STN"
+          },
+          "factor": "group",
+          "family": "screen_STN",
+          "correction": "none",
+          "experimental_unit": "mouse"
+        },
+        {
+          "id": "screen_M2",
+          "method": "student",
+          "a": "Cre",
+          "b": "WT",
+          "where": {
+            "region": "M2"
+          },
+          "factor": "group",
+          "family": "screen_M2",
+          "correction": "none",
+          "experimental_unit": "mouse"
+        },
+        {
+          "id": "screen_NAc",
+          "method": "student",
+          "a": "Cre",
+          "b": "WT",
+          "where": {
+            "region": "NAc"
+          },
+          "factor": "group",
+          "family": "screen_NAc",
+          "correction": "none",
+          "experimental_unit": "mouse"
+        },
+        {
+          "id": "screen_PCG",
+          "method": "mannwhitney_exact",
+          "a": "Cre",
+          "b": "WT",
+          "where": {
+            "region": "PCG"
+          },
+          "factor": "group",
+          "family": "screen_PCG",
+          "correction": "none",
+          "experimental_unit": "mouse"
+        },
+        {
+          "id": "screen_EPd",
+          "method": "mannwhitney_exact",
+          "a": "Cre",
+          "b": "WT",
+          "where": {
+            "region": "EPd"
+          },
+          "factor": "group",
+          "family": "screen_EPd",
+          "correction": "none",
+          "experimental_unit": "mouse"
+        },
+        {
+          "id": "screen_LHA",
+          "method": "mannwhitney_exact",
+          "a": "Cre",
+          "b": "WT",
+          "where": {
+            "region": "LHA"
+          },
+          "factor": "group",
+          "family": "screen_LHA",
+          "correction": "none",
+          "experimental_unit": "mouse"
+        },
+        {
+          "id": "screen_BLA",
+          "method": "mannwhitney_exact",
+          "a": "Cre",
+          "b": "WT",
+          "where": {
+            "region": "BLA"
+          },
+          "factor": "group",
+          "family": "screen_BLA",
+          "correction": "none",
+          "experimental_unit": "mouse"
+        },
+        {
+          "id": "screen_POA",
+          "method": "student",
+          "a": "Cre",
+          "b": "WT",
+          "where": {
+            "region": "POA"
+          },
+          "factor": "group",
+          "family": "screen_POA",
+          "correction": "none",
+          "experimental_unit": "mouse"
+        }
+      ],
+      "control": "WT"
+    },
+    {
+      "id": "tent",
+      "kind": "long_table",
+      "input": "data/figure03_tent.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "value"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "endpoint"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group"
+      ],
+      "comparisons": [
+        {
+          "id": "tent_ratio",
+          "method": "mannwhitney_exact",
+          "a": "Cre",
+          "b": "WT",
+          "where": {},
+          "factor": "group",
+          "family": "tent_ratio",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            8,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemogenetics",
+      "kind": "long_table",
+      "input": "data/figure03_chemogenetics.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "value",
+        "condition"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "condition"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group",
+        "condition"
+      ],
+      "comparisons": [
+        {
+          "id": "mCherry",
+          "method": "wilcoxon_exact",
+          "a": "CNO",
+          "b": "Saline",
+          "where": {
+            "group": "mCherry"
+          },
+          "factor": "condition",
+          "family": "mCherry",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            9,
+            9
+          ]
+        },
+        {
+          "id": "hM4Di",
+          "method": "paired_t",
+          "a": "CNO",
+          "b": "Saline",
+          "where": {
+            "group": "hM4Di"
+          },
+          "factor": "condition",
+          "family": "hM4Di",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": "hM3Dq",
+          "method": "wilcoxon_exact",
+          "a": "CNO",
+          "b": "Saline",
+          "where": {
+            "group": "hM3Dq"
+          },
+          "factor": "condition",
+          "family": "hM3Dq",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            8,
+            8
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "figure": "Supplementary Figure S6",
+  "output": "results/figure_s6/run_01",
+  "tasks": [
+    {
+      "id": "identity",
+      "kind": "identity_proportions",
+      "input": "data/figure_s6_typed_counts.csv",
+      "columns": [
+        "unit_id",
+        "excitatory",
+        "inhibitory"
+      ],
+      "string_columns": [
+        "unit_id"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group"
+      ],
+      "comparisons": []
+    }
+  ]
+}

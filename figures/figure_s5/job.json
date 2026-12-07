@@ -1,0 +1,340 @@
+{
+  "figure": "Supplementary Figure S5",
+  "output": "results/figure_s5/run_01",
+  "tasks": [
+    {
+      "id": "figure_s5",
+      "kind": "sleep_intervals",
+      "input": "data/figure_s5_bins.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "condition",
+        "stage",
+        "start_min",
+        "end_min",
+        "stage_minutes",
+        "observed_minutes"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "condition",
+        "stage"
+      ],
+      "windows": [
+        {
+          "name": "light",
+          "start_min": 360,
+          "end_min": 720
+        },
+        {
+          "name": "dark",
+          "start_min": 720,
+          "end_min": 1440
+        }
+      ],
+      "coverage": "observed",
+      "measure": "stage_minutes",
+      "endpoint_prefix": "figure_s5",
+      "stages": [
+        "NREM",
+        "REM"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group",
+        "condition"
+      ],
+      "comparisons": [
+        {
+          "id": "NREM_light",
+          "method": "welch",
+          "a": "CNO",
+          "b": "Saline",
+          "where": {
+            "endpoint": "figure_s5:NREM:light",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "NREM_light",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": "NREM_dark",
+          "method": "welch",
+          "a": "CNO",
+          "b": "Saline",
+          "where": {
+            "endpoint": "figure_s5:NREM:dark",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "NREM_dark",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": "REM_light",
+          "method": "welch",
+          "a": "CNO",
+          "b": "Saline",
+          "where": {
+            "endpoint": "figure_s5:REM:light",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "REM_light",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": "REM_dark",
+          "method": "welch",
+          "a": "CNO",
+          "b": "Saline",
+          "where": {
+            "endpoint": "figure_s5:REM:dark",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "REM_dark",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paired_dark",
+      "kind": "long_table",
+      "input": "data/figure_s5_paired_dark.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "value",
+        "condition"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "condition"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group",
+        "condition"
+      ],
+      "comparisons": [
+        {
+          "id": "Wake_CNO",
+          "method": "paired_t",
+          "a": "D1",
+          "b": "BL",
+          "where": {
+            "endpoint": "Wake",
+            "group": "CNO"
+          },
+          "factor": "condition",
+          "family": "Wake_CNO",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": "Wake_Saline",
+          "method": "paired_t",
+          "a": "D1",
+          "b": "BL",
+          "where": {
+            "endpoint": "Wake",
+            "group": "Saline"
+          },
+          "factor": "condition",
+          "family": "Wake_Saline",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": "NREM_CNO",
+          "method": "paired_t",
+          "a": "D1",
+          "b": "BL",
+          "where": {
+            "endpoint": "NREM",
+            "group": "CNO"
+          },
+          "factor": "condition",
+          "family": "NREM_CNO",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": "NREM_Saline",
+          "method": "paired_t",
+          "a": "D1",
+          "b": "BL",
+          "where": {
+            "endpoint": "NREM",
+            "group": "Saline"
+          },
+          "factor": "condition",
+          "family": "NREM_Saline",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": "REM_CNO",
+          "method": "paired_t",
+          "a": "D1",
+          "b": "BL",
+          "where": {
+            "endpoint": "REM",
+            "group": "CNO"
+          },
+          "factor": "condition",
+          "family": "REM_CNO",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": "REM_Saline",
+          "method": "paired_t",
+          "a": "D1",
+          "b": "BL",
+          "where": {
+            "endpoint": "REM",
+            "group": "Saline"
+          },
+          "factor": "condition",
+          "family": "REM_Saline",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dark_changes",
+      "kind": "paired_change",
+      "from_task": "paired_dark",
+      "columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "value",
+        "condition"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "condition"
+      ],
+      "keys": [
+        "unit_id",
+        "group",
+        "endpoint"
+      ],
+      "a": "D1",
+      "b": "BL",
+      "summary_by": [
+        "endpoint",
+        "group"
+      ],
+      "comparisons": [
+        {
+          "id": "Wake_change",
+          "method": "welch",
+          "a": "CNO",
+          "b": "Saline",
+          "where": {
+            "endpoint": "Wake"
+          },
+          "factor": "group",
+          "family": "Wake_change",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": "NREM_change",
+          "method": "welch",
+          "a": "CNO",
+          "b": "Saline",
+          "where": {
+            "endpoint": "NREM"
+          },
+          "factor": "group",
+          "family": "NREM_change",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": "REM_change",
+          "method": "welch",
+          "a": "CNO",
+          "b": "Saline",
+          "where": {
+            "endpoint": "REM"
+          },
+          "factor": "group",
+          "family": "REM_change",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            5
+          ]
+        }
+      ]
+    }
+  ]
+}

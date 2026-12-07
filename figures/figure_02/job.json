@@ -1,0 +1,205 @@
+{
+  "figure": "Figure 2",
+  "output": "results/figure_02/run_01",
+  "tasks": [
+    {
+      "id": "endpoints",
+      "kind": "long_table",
+      "input": "data/figure02_endpoints.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "value"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "endpoint"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group"
+      ],
+      "comparisons": [
+        {
+          "id": "epm_crs_open",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "epm_crs_open"
+          },
+          "factor": "group",
+          "family": "epm_crs_open",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            10,
+            11
+          ]
+        },
+        {
+          "id": "epm_crs_closed",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "epm_crs_closed"
+          },
+          "factor": "group",
+          "family": "epm_crs_closed",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            10,
+            11
+          ]
+        },
+        {
+          "id": "epm_crs_ratio",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "epm_crs_ratio"
+          },
+          "factor": "group",
+          "family": "epm_crs_ratio",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            10,
+            11
+          ]
+        },
+        {
+          "id": "epm_sds_open",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "epm_sds_open"
+          },
+          "factor": "group",
+          "family": "epm_sds_open",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            11,
+            9
+          ]
+        },
+        {
+          "id": "epm_sds_closed",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "epm_sds_closed"
+          },
+          "factor": "group",
+          "family": "epm_sds_closed",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            11,
+            9
+          ]
+        },
+        {
+          "id": "epm_sds_ratio",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "epm_sds_ratio"
+          },
+          "factor": "group",
+          "family": "epm_sds_ratio",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            11,
+            9
+          ]
+        },
+        {
+          "id": "social_sds_social",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "social_sds_social"
+          },
+          "factor": "group",
+          "family": "social_sds_social",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            11,
+            10
+          ]
+        },
+        {
+          "id": "social_sds_corner",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "social_sds_corner"
+          },
+          "factor": "group",
+          "family": "social_sds_corner",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            11,
+            10
+          ]
+        },
+        {
+          "id": "social_sds_ratio",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "social_sds_ratio"
+          },
+          "factor": "group",
+          "family": "social_sds_ratio",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            11,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "body_weight",
+      "kind": "long_table",
+      "input": "data/figure02_weight.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "value",
+        "day"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "day"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group",
+        "day"
+      ],
+      "comparisons": []
+    }
+  ]
+}

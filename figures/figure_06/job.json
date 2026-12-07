@@ -1,0 +1,331 @@
+{
+  "figure": "Figure 6",
+  "output": "results/figure_06/run_01",
+  "tasks": [
+    {
+      "id": "endpoints",
+      "kind": "long_table",
+      "input": "data/figure06_endpoints.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "value",
+        "condition"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "condition"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group",
+        "condition"
+      ],
+      "comparisons": [
+        {
+          "id": "epm_Immediate",
+          "method": "permutation_exact_mean",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "epm",
+            "condition": "Immediate"
+          },
+          "factor": "group",
+          "family": "epm_Immediate",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            10,
+            10
+          ]
+        },
+        {
+          "id": "epm_Recovery",
+          "method": "permutation_exact_mean",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "epm",
+            "condition": "Recovery"
+          },
+          "factor": "group",
+          "family": "epm_Recovery",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            11,
+            11
+          ]
+        },
+        {
+          "id": "epm_WT",
+          "method": "permutation_exact_mean",
+          "a": "Recovery",
+          "b": "Immediate",
+          "where": {
+            "endpoint": "epm",
+            "group": "WT"
+          },
+          "factor": "condition",
+          "family": "epm_WT",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            11,
+            10
+          ]
+        },
+        {
+          "id": "epm_Y206H",
+          "method": "permutation_exact_mean",
+          "a": "Recovery",
+          "b": "Immediate",
+          "where": {
+            "endpoint": "epm",
+            "group": "Y206H"
+          },
+          "factor": "condition",
+          "family": "epm_Y206H",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            11,
+            10
+          ]
+        },
+        {
+          "id": "corticosterone_Immediate",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "corticosterone",
+            "condition": "Immediate"
+          },
+          "factor": "group",
+          "family": "corticosterone_Immediate",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            7,
+            8
+          ]
+        },
+        {
+          "id": "corticosterone_Recovery",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "corticosterone",
+            "condition": "Recovery"
+          },
+          "factor": "group",
+          "family": "corticosterone_Recovery",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            8,
+            8
+          ]
+        },
+        {
+          "id": "corticosterone_WT",
+          "method": "welch",
+          "a": "Recovery",
+          "b": "Immediate",
+          "where": {
+            "endpoint": "corticosterone",
+            "group": "WT"
+          },
+          "factor": "condition",
+          "family": "corticosterone_WT",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            8,
+            8
+          ]
+        },
+        {
+          "id": "corticosterone_Y206H",
+          "method": "welch",
+          "a": "Recovery",
+          "b": "Immediate",
+          "where": {
+            "endpoint": "corticosterone",
+            "group": "Y206H"
+          },
+          "factor": "condition",
+          "family": "corticosterone_Y206H",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            8,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "figure06_sleep",
+      "kind": "sleep_intervals",
+      "input": "data/figure06_sleep_bins.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "condition",
+        "stage",
+        "start_min",
+        "end_min",
+        "stage_minutes",
+        "observed_minutes"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "condition",
+        "stage"
+      ],
+      "windows": [
+        {
+          "name": "light",
+          "start_min": 360,
+          "end_min": 720
+        },
+        {
+          "name": "dark",
+          "start_min": 720,
+          "end_min": 1440
+        }
+      ],
+      "coverage": "complete",
+      "measure": "stage_percent",
+      "endpoint_prefix": "figure06_sleep",
+      "stages": [
+        "Wake",
+        "NREM",
+        "REM"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group",
+        "condition"
+      ],
+      "comparisons": [
+        {
+          "id": "Wake_light",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "figure06_sleep:Wake:light",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "Wake_light",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            7,
+            7
+          ]
+        },
+        {
+          "id": "Wake_dark",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "figure06_sleep:Wake:dark",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "Wake_dark",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            7,
+            7
+          ]
+        },
+        {
+          "id": "NREM_light",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "figure06_sleep:NREM:light",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "NREM_light",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            7,
+            7
+          ]
+        },
+        {
+          "id": "NREM_dark",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "figure06_sleep:NREM:dark",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "NREM_dark",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            7,
+            7
+          ]
+        },
+        {
+          "id": "REM_light",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "figure06_sleep:REM:light",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "REM_light",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            7,
+            7
+          ]
+        },
+        {
+          "id": "REM_dark",
+          "method": "welch",
+          "a": "Y206H",
+          "b": "WT",
+          "where": {
+            "endpoint": "figure06_sleep:REM:dark",
+            "condition": "D1"
+          },
+          "factor": "group",
+          "family": "REM_dark",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            7,
+            7
+          ]
+        }
+      ]
+    }
+  ]
+}

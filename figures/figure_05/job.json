@@ -1,0 +1,115 @@
+{
+  "figure": "Figure 5",
+  "output": "results/figure_05/run_01",
+  "tasks": [
+    {
+      "id": "tracing",
+      "kind": "tracing_summary",
+      "input": "data/figure05_tracing.csv",
+      "columns": [
+        "region",
+        "corrected_signal",
+        "exposure_seconds"
+      ],
+      "string_columns": [
+        "region"
+      ],
+      "top_n": 20,
+      "comparisons": []
+    },
+    {
+      "id": "cfos",
+      "kind": "cfos_animal_means",
+      "input": "data/figure05_cfos_sections.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "section_id",
+        "left_count",
+        "right_count"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "section_id"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group"
+      ],
+      "comparisons": [
+        {
+          "id": "cfos",
+          "method": "welch",
+          "a": "NPS",
+          "b": "Saline",
+          "where": {},
+          "factor": "group",
+          "family": "cfos",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projection_epm",
+      "kind": "long_table",
+      "input": "data/figure05_projection_epm.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "value"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "endpoint"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group"
+      ],
+      "comparisons": [
+        {
+          "id": "rs_epm",
+          "method": "welch",
+          "a": "hM3Dq",
+          "b": "mCherry",
+          "where": {
+            "endpoint": "rs_epm"
+          },
+          "factor": "group",
+          "family": "rs_epm",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            8,
+            5
+          ]
+        },
+        {
+          "id": "sds_epm",
+          "method": "welch",
+          "a": "hM3Dq",
+          "b": "mCherry",
+          "where": {
+            "endpoint": "sds_epm"
+          },
+          "factor": "group",
+          "family": "sds_epm",
+          "correction": "none",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            8,
+            5
+          ]
+        }
+      ]
+    }
+  ]
+}

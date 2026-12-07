@@ -1,0 +1,96 @@
+{
+  "figure": "Supplementary Figure S3",
+  "output": "results/figure_s3/run_01",
+  "tasks": [
+    {
+      "id": "arm_times",
+      "kind": "long_table",
+      "input": "data/figure_s3_endpoints.csv",
+      "columns": [
+        "unit_id",
+        "group",
+        "endpoint",
+        "value"
+      ],
+      "string_columns": [
+        "unit_id",
+        "group",
+        "endpoint"
+      ],
+      "summary_by": [
+        "endpoint",
+        "group"
+      ],
+      "comparisons": [
+        {
+          "id": "hM4Di_open_time",
+          "method": "welch",
+          "a": "hM4Di",
+          "b": "mCherry",
+          "where": {
+            "endpoint": "open_time"
+          },
+          "factor": "group",
+          "family": "baseline_arm_times_four",
+          "correction": "holm",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            9
+          ]
+        },
+        {
+          "id": "hM4Di_closed_time",
+          "method": "welch",
+          "a": "hM4Di",
+          "b": "mCherry",
+          "where": {
+            "endpoint": "closed_time"
+          },
+          "factor": "group",
+          "family": "baseline_arm_times_four",
+          "correction": "holm",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            5,
+            9
+          ]
+        },
+        {
+          "id": "hM3Dq_open_time",
+          "method": "welch",
+          "a": "hM3Dq",
+          "b": "mCherry",
+          "where": {
+            "endpoint": "open_time"
+          },
+          "factor": "group",
+          "family": "baseline_arm_times_four",
+          "correction": "holm",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            8,
+            9
+          ]
+        },
+        {
+          "id": "hM3Dq_closed_time",
+          "method": "welch",
+          "a": "hM3Dq",
+          "b": "mCherry",
+          "where": {
+            "endpoint": "closed_time"
+          },
+          "factor": "group",
+          "family": "baseline_arm_times_four",
+          "correction": "holm",
+          "experimental_unit": "mouse",
+          "expected_n": [
+            8,
+            9
+          ]
+        }
+      ]
+    }
+  ]
+}
